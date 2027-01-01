@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Equal Morse counts in distinct components of regular positive three-forms on R^7"
+  description: >-
+    This project covers only Theorem 1.2 of the paper. Its main result, Theorem 1.1, is not formalized. A
+    three-form on Euclidean R^7 gives a function on oriented three-planes, by evaluation on an oriented
+    orthonormal basis. A critical plane is simple if the Hessian there is nondegenerate, and its index is the
+    number of negative squares of the Hessian. Theorem 1.2: for a positive three-form, a simple critical plane
+    of index at most 7 and a simple critical plane of index at least 9, both oriented to have positive height,
+    have different heights. Discovery, paper and Lean files were made with AI tools, directed by the author.
+    No person has checked the proof line by line.
+  authors:
+    - "Johnny Paglino"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Johnny Paglino"
+
+classification:
+  arxiv: ["math.DG", "math.AG"]
+  msc2020: ["53C38", "58K05", "14N10", "15A69"]
+
+sources:
+  - title: "Equal Morse counts in distinct components of regular positive three-forms on R^7"
+    authors:
+      - "Johnny Paglino"
+    id: "hexagon:2612.12818"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Published on Hexagon, version 1, https://hexagonmath.org/abs/2612.12818. The author's ORCID is
+      0009-0004-6768-9612. The author of the paper is also the author of this formalization.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/paglijoh-code/gap-algebras-three-forms"
+    relationship: "adapts"
+    note: >-
+      The repository named in the paper, by the same author. The proof in this project comes from there, from
+      the folder lean/Planes. The names and the file layout have changed.
+
+status:
+  scope: >-
+    Only Theorem 1.2 is formalized, with a full proof. Not formalized: Theorem 1.1, the main result of the
+    paper: two regular positive three-forms with the same Morse counts in different components. It rests on
+    Theorem 1.4 and on computer certificates, which are not formalized either; Corollary 1.3, that the number
+    of inverted pairs is constant on each component; Theorem 1.4, the count of 21 complex planes; the remark
+    of Section 3 that index 8 cannot be included, with its examples; Section 5, with the two explicit forms
+    and their heights and indices, and the certificates of Section 6; the other remarks, and the last
+    statement of Lemma 2.1, that two critical planes meet in dimension at most one: the proof here does
+    without it. The library also contains proofs of formula (1.1), of Lemma 2.2, of the first two statements
+    of Lemma 2.1, and that height and Hessian do not depend on the oriented basis. They support the theorem
+    and its definitions and are not listed as results of this project.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents wrote the Lean files from the written proof and checked them with Lean 4.36.0 and Mathlib
+        v4.36.0. They were then moved to Lean's module system, and the statement file, the connection to it
+        and the documentation were added.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "one local computer for the Lean checks"
+      prompting_notes: >-
+        The agents were asked to formalize the statements of the paper, without sorry, native_decide or
+        added axioms, and to name openly what is not proved.
+  spend_usd: "subscription-based"
+  notes: >-
+    The results were discovered with AI research tools, directed by the author. The text of the paper was
+    written mainly by AI tools. The Lean files and this metadata were written by AI tools. The author chose
+    the goals and is responsible for the publication.
+
+fidelity:
+  divergences: >-
+    An oriented plane is given by an orthonormal basis p of it, a map from Fin 3 to E7. The theorem holds for
+    all choices of bases. The Hessian hess is defined by the formula of Lemma 2.2, as a quadratic form on
+    triples of vectors perpendicular to the plane. That it gives the second derivatives of f_omega at the
+    plane is proved in the library as ThreeForms.hessian, along each line in the coordinates of Lemma 2.2. The
+    Grassmannian is not built as a manifold. Critical says that the derivative of f_omega along every line in
+    these coordinates is zero. It is equivalent to formula (1.1), which the library proves as
+    ThreeForms.critical_iff. The index is Mathlib's sigNeg, the largest dimension of a subspace on which the
+    Hessian is negative definite, instead of a number of eigenvalues. The paper counts each critical plane
+    once, with the orientation of positive height. Here the two heights are assumed to be positive. Positivity
+    of omega is a hypothesis, as in the paper, but the proof does not use it: once the heights are positive,
+    the statement holds for every three-form. Two hypotheses of the Lean theorem (positivity of the form and
+    of the second height) are therefore unused. The proof follows the paper, with small changes: the bases are
+    chosen so that the skew operator of Case 2 is not needed. No other divergences are known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Codex (OpenAI), a separate agent"
+  notes: >-
+    The agent compared every definition and hypothesis in Challenge.lean with the paper, checked the meaning
+    of Mathlib's signature and nondegeneracy, the signs in the Hessian, and the claims in the README and in
+    this file, and found no problems. It did not run Lean. After the review two steps of a proof inside the
+    definition of the Hessian form were rewritten; the form itself did not change. No person has checked the
+    proof line by line.
+
+alignment:
+  namespace: "ThreeForms"
+  statements:
+    - source: "Theorem 1.2: simple critical planes of index at most 7 and at least 9 have different positive heights"
+      lean: "ThreeForms.theorem_1_2"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  The project uses Lean 4 and Mathlib. The layout and the check scripts come from the Palomar template.
